@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Blockchain Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f5ff;
+            --secondary: #9d4edd;
+            --accent: #f72585;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --light: #e2e2e2;
+            --neon-glow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 40px var(--primary);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Animated Matrix Background */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #0f3460);
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: glitchAppear 1.5s ease 0.5s forwards;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.5s forwards;
+            color: #b0b0b0;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 300;
+        }
+
+        .typed-text {
+            font-weight: 700;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeUp 1s ease 2s forwards;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 245, 255, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 2rem;
+            background: rgba(5, 5, 5, 0.8);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Tabs Section */
+        .tabs-section {
+            padding: 8rem 2rem;
+            background: rgba(10, 10, 10, 0.9);
+        }
+
+        .tabs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 8px;
+            color: var(--light);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            border-color: transparent;
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 15px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            padding: 0.5rem 1.5rem;
+            color: var(--primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes glitchAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) skewY(10deg);
+                filter: blur(10px);
+            }
+            50% {
+                transform: translateY(-10px) skewY(-5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) skewY(0deg);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+            }
+            33% { 
+                transform: translateY(-30px) rotate(120deg) scale(1.2); 
+            }
+            66% { 
+                transform: translateY(15px) rotate(240deg) scale(0.8); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="matrix-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">DEV.AI</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>AI & BLOCKCHAIN DEVELOPER</h1>
+            <p>Building the future with <span class="typed-text">AI Agents</span>, <span class="typed-text">Crypto Solutions</span>, and <span class="typed-text">Automation</span></p>
+            <a href="#contact" class="cta-button">
+                <i class="fas fa-rocket"></i> START YOUR PROJECT
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title fade-in">OUR SERVICES</h2>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI Chatbots & Agents</h3>
+                <p>Intelligent conversational AI systems powered by GPT-4, custom-trained models, and multi-platform integration for customer service, sales, and automation.</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3>Crypto Mining Software</h3>
+                <p>High-performance mining solutions, pool management systems, and optimization tools for maximum efficiency and profitability in cryptocurrency mining.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3>Crypto Coin Development</h3>
+                <p>End-to-end cryptocurrency creation including tokenomics, smart contracts, blockchain development, and full ICO/IDO launch support.</p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>AI Trading Bots</h3>
+                <p>Advanced algorithmic trading systems with machine learning, real-time market analysis, and automated execution across multiple exchanges.</p>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h3>Project Management & Development</h3>
+                <p>Full-cycle project delivery from concept to deployment with agile methodologies, team coordination, and quality assurance.</p>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Custom Website Development</h3>
+                <p>Modern, responsive websites with cutting-edge animations, SEO optimization, and seamless user experiences across all devices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs Section -->
+    <section class="tabs-section" id="projects">
+        <h2 class="section-title fade-in">TECHNOLOGY STACK</h2>
+        <div class="tabs-container">
+            <div class="tabs">
+                <div class="tab active" data-tab="ai">AI & Machine Learning</div>
+                <div class="tab" data-tab="blockchain">Blockchain & Crypto</div>
+                <div class="tab" data-tab="web">Web Development</div>
+                <div class="tab" data-tab="tools">DevOps & Tools</div>
+            </div>
+
+            <div class="tab-content active" id="ai-tab">
+                <h3>Artificial Intelligence Stack</h3>
+                <p>Building intelligent systems with cutting-edge AI technologies and frameworks.</p>
+                <div class="tech-stack">
+                    <span class="tech-item">Python</span>
+                    <span class="tech-item">TensorFlow</span>
+                    <span class="tech-item">PyTorch</span>
+                    <span class="tech-item">OpenAI GPT</span>
+                    <span class="tech-item">LangChain</span>
+                    <span class="tech-item">Hugging Face</span>
+                    <span class="tech-item">Computer Vision</span>
+                    <span class="tech-item">NLP</span>
+                </div>
+            </div>
+
+            <div class="tab-content" id="blockchain-tab">
+                <h3>Blockchain Development</h3>
+                <p>Comprehensive blockchain solutions from smart contracts to full ecosystem development.</p>
+                <div class="tech-stack">
+                    <span class="tech-item">Solidity</span>
+                    <span class="tech-item">Web3.js</span>
+                    <span class="tech-item">Ethereum</span>
+                    <span class="tech-item">Binance Smart Chain</span>
+                    <span class="tech-item">Smart Contracts</span>
+                    <span class="tech-item">DeFi</span>
+                    <span class="tech-item">NFT Development</span>
+                    <span class="tech-item">Cryptography</span>
+                </div>
+            </div>
+
+            <div class="tab-content" id="web-tab">
+                <h3>Modern Web Development</h3>
+                <p>Creating stunning, high-performance web applications with the latest technologies.</p>
+                <div class="tech-stack">
+                    <span class="tech-item">React.js</span>
+                    <span class="tech-item">Vue.js</span>
+                    <span class="tech-item">Node.js</span>
+                    <span class="tech-item">TypeScript</span>
+                    <span class="tech-item">Three.js</span>
+                    <span class="tech-item">WebGL</span>
+                    <span class="tech-item">GSAP</span>
+                    <span class="tech-item">PWA</span>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tools-tab">
+                <h3>Development & Operations</h3>
+                <p>Professional tools and practices for efficient development and deployment.</p>
+                <div class="tech-stack">
+                    <span class="tech-item">Docker</span>
+                    <span class="tech-item">Kubernetes</span>
+                    <span class="tech-item">AWS</span>
+                    <span class="tech-item">Git</span>
+                    <span class="tech-item">CI/CD</span>
+                    <span class="tech-item">Linux</span>
+                    <span class="tech-item">MongoDB</span>
+                    <span class="tech-item">PostgreSQL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 6 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 8;
+                const duration = 6 + Math.random() * 6;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Typing effect
+        const typedTextSpan = document.querySelector('.typed-text');
+        const textArray = ['AI Agents', 'Crypto Solutions', 'Trading Bots', 'Web Applications', 'Blockchain Systems'];
+        let textArrayIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentText = textArray[textArrayIndex];
+            
+            if (isDeleting) {
+                typedTextSpan.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextSpan.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                setTimeout(type, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textArrayIndex = (textArrayIndex + 1) % textArray.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+
+        // Tab functionality
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            setTimeout(type, 1000);
+            setupTabs();
+            
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title fade-in">GET IN TOUCH</h2>
+        <div class="contact-container">
+            <div class="email-display fade-in">
+                <h3>Ready to Start Your Project?</h3>
+                <p>Contact me directly at:</p>
+                <div class="email-address">cybercollins86@gmail.com</div>
+                <a href="mailto:cybercollins86@gmail.com" class="email-button">
+                    <i class="fas fa-paper-plane"></i> Send Email
+                </a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add this CSS for the contact section -->
+    <style>
+        /* Contact Section */
+        .contact {
+            padding: 8rem 2rem;
+            background: rgba(10, 10, 10, 0.9);
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .email-display {
+            background: rgba(20, 20, 30, 0.8);
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .email-display:hover {
+            box-shadow: var(--neon-glow);
+            transform: translateY(-5px);
+        }
+
+        .email-address {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            margin: 2rem 0;
+            word-break: break-all;
+        }
+
+        .email-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .email-button:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            font-size: 2rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            text-shadow: var(--neon-glow);
+        }
+    </style>
+</body>
+</html>

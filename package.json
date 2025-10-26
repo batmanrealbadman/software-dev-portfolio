@@ -1,0 +1,13 @@
+{
+  "name": "cybercollins-portfolio",
+  "version": "1.0.0",
+  "description": "AI & Blockchain Developer Portfolio",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'No build process needed for static site'",
+    "vercel-build": "echo 'Static site - no build required'"
+  },
+  "keywords": ["portfolio", "ai", "blockchain", "developer"],
+  "author": "CyberCollins",
+  "license": "MIT"
+}
